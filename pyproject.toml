@@ -9,7 +9,7 @@ description = "A conflict-driven clause learning SAT solver with DRUP proofs, in
 readme = "README.md"
 license = { text = "MIT" }
 authors = [{ name = "Rishi Golechha" }]
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = []
 
 [project.scripts]
