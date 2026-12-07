@@ -64,7 +64,10 @@ def parse_dimacs(text: str, strict: bool = False) -> CNF:
     Clauses may span lines and several clauses may share a line; a clause ends
     at each ``0``. A trailing clause without a terminating ``0`` is accepted
     (several public benchmark files omit it). SATLIB files end with a ``%``
-    line followed by ``0``; parsing stops at ``%``.
+    line followed by ``0``; parsing stops at ``%``. Some DIMACS challenge files
+    (e.g. the ``pret`` family) end with a stray lone ``0`` after the declared
+    clauses; an empty clause beyond the declared count is therefore ignored
+    unless ``strict`` is set, matching drat-trim and most solvers' readers.
 
     Args:
         text: file contents.
@@ -110,7 +113,8 @@ def parse_dimacs(text: str, strict: bool = False) -> CNF:
             except ValueError as exc:
                 raise DimacsError(f"line {lineno}: bad token {tok!r}") from exc
             if lit == 0:
-                cnf.clauses.append(current)
+                if current or strict or len(cnf.clauses) < declared_clauses:
+                    cnf.clauses.append(current)
                 current = []
             else:
                 if abs(lit) > cnf.num_vars:

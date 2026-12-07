@@ -80,3 +80,11 @@ def test_check_model():
     assert not check_model(clauses, [1, -2, -3])
     assert not check_model(clauses, [1, -1, 3])  # contradictory
     assert not check_model([[1]], [])            # unassigned is not true
+
+
+def test_stray_zero_after_declared_clauses_ignored():
+    # pret60_75.cnf from the DIMACS challenge ends like this.
+    cnf = parse_dimacs("p cnf 2 1\n1 -2 0\n0\n")
+    assert cnf.clauses == [[1, -2]]
+    with_strict = parse_dimacs("p cnf 2 2\n1 -2 0\n0\n", strict=True)
+    assert with_strict.clauses == [[1, -2], []]
