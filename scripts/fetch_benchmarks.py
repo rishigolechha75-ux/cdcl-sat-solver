@@ -26,6 +26,10 @@ FAMILIES = {
     "uuf75": ("RND3SAT/uuf75-325.tar.gz", "UNSAT"),
     "uf100": ("RND3SAT/uf100-430.tar.gz", "SAT"),
     "uuf100": ("RND3SAT/uuf100-430.tar.gz", "UNSAT"),
+    "uf150": ("RND3SAT/uf150-645.tar.gz", "SAT"),
+    "uuf150": ("RND3SAT/uuf150-645.tar.gz", "UNSAT"),
+    "uf200": ("RND3SAT/uf200-860.tar.gz", "SAT"),
+    "uuf200": ("RND3SAT/uuf200-860.tar.gz", "UNSAT"),
     "flat50": ("GCP/flat50-115.tar.gz", "SAT"),
     "aim": ("DIMACS/AIM/aim.tar.gz", None),  # file names say yes/no
     "dubois": ("DIMACS/DUBOIS/dubois.tar.gz", "UNSAT"),
