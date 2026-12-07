@@ -1,0 +1,4 @@
+# The solver itself has no dependencies. These are for tests and benchmarks.
+pytest==9.2.0
+python-sat==1.9.dev25
+matplotlib==3.11.2
